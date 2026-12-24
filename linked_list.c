@@ -11,31 +11,44 @@ struct Node{
 
 int main(void){
     //Allocating one node with malloc and check if is null
-    struct Node *node = malloc(sizeof *node);
-    if(node == NULL){
+    struct Node *first = malloc(sizeof *first);
+    if(first == NULL){
         return 1;
     }
 
-        //Allocating new node by malloc to get address
+    //Allocating new node called second by malloc to get address
     struct Node *second = malloc(sizeof *second);   
     if(second == NULL){
-        free(node);
+        free(first);
         free(second);
         return 1;
     }
-    node->value = 10;
-    node->next = second;
+    
+    struct Node *third = malloc(sizeof *third);
+    if(third == NULL){
+        free(first);
+        return 1;
+    }
 
 
+    //Linking first node to second node
+    first->value = 10;
+    first->next = second;
 
     second->value = 20;
-    second->next = NULL;
+    second->next = third;
 
-    second->value = 20;
+    //Third node
+    third->value = 30;
+    third->next = NULL;
+
     //For loop to print nodes and its values
-    for(struct Node *current = node; current != NULL;     current = current->next){
+    for(struct Node *current = first; current != NULL;     current = current->next){
         printf("%d\n", current->value);
     }
-    free(node);
 
+    //Free node after loop
+    free(first);
+    free(second);
+    free(third);
 }
