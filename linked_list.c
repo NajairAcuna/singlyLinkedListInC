@@ -10,6 +10,9 @@ struct Node{
 //Building a singly linkedlist in C
 
 int main(void){
+
+    //Each malloc request memory for node
+
     //Allocating one node with malloc and check if is null
     struct Node *first = malloc(sizeof *first);
     if(first == NULL){
@@ -45,9 +48,11 @@ int main(void){
     //For loop to print nodes and its values
     for(struct Node *current = first; current != NULL;     current = current->next){
         printf("%d\n", current->value);
+        //Should print nodes
+        //first -> 10 -> 20 -> 30 -> NULL
     }
 
-    //Free node after loop
+    //Free releaes allocation address.
     free(first);
     free(second);
     free(third);
