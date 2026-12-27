@@ -7,6 +7,24 @@ struct Node{
 };
 
 
+
+    //Freeing this linkedlist
+    void freeList(struct Node *head){
+        
+        //Start at head and stops until NULL
+        while(head != NULL){
+
+            //
+            struct Node *next = head->next;
+            
+            //free calls if success path on main function
+            free(head);
+            
+            //Continues to the next node after free last node
+            head = next;
+        }
+    }
+
 //Building a singly linkedlist in C
 
 int main(void){
@@ -30,6 +48,7 @@ int main(void){
     struct Node *third = malloc(sizeof *third);
     if(third == NULL){
         free(first);
+        free(second);
         return 1;
     }
 
@@ -45,17 +64,6 @@ int main(void){
     third->value = 30;
     third->next = NULL;
 
-
-    //Freeing this linkedlist
-    struct Node{
-    
-    };
-
-    void freeList(){
-
-    }
-
-
     //For loop to print nodes and its values
     for(struct Node *current = first; current != NULL;     current = current->next){
         printf("%d\n", current->value);
@@ -63,8 +71,7 @@ int main(void){
         //first -> 10 -> 20 -> 30 -> NULL
     }
 
+    freeList(first);
     //Free releaes allocation address.
-    free(first);
-    free(second);
-    free(third);
+
 }
