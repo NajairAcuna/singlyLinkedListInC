@@ -45,6 +45,17 @@ int main(void){
     third->value = 30;
     third->next = NULL;
 
+
+    //Freeing this linkedlist
+    struct Node{
+    
+    };
+
+    void freeList(){
+
+    }
+
+
     //For loop to print nodes and its values
     for(struct Node *current = first; current != NULL;     current = current->next){
         printf("%d\n", current->value);
