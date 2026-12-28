@@ -1,12 +1,20 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+//struct template for functions
 struct Node{
     int value;
     struct Node *next;
 };
 
+    //What should be printed after add new function freeList
+    //first -> 5 -> 10 -> 20 -> 30 -> NULL
 
+    //Explanation:
+    //The first should store the node's address, with 
+    //first->value reading the integers, and next to give the 
+    //next node addresses. It prints with a for loop those 
+    //addresses until Null
 
     //Freeing this linkedlist
     void freeList(struct Node *head){
@@ -14,7 +22,10 @@ struct Node{
         //Start at head and stops until NULL
         while(head != NULL){
 
-            //
+            //Save the address into a local pointer variable
+            //Declare a pointer next
+            //read the next field of a node where head points
+            //copies the address into a local variable
             struct Node *next = head->next;
             
             //free calls if success path on main function
@@ -30,10 +41,6 @@ struct Node{
 int main(void){
 
     //Each malloc request memory for node
-
-
-    
-
 
     //Allocating one node with malloc and check if is null
     struct Node *first = malloc(sizeof *first);
@@ -58,9 +65,6 @@ int main(void){
 
 
     //Linking first node to second node
-
-    
-
     first->value = 10;
     first->next = second;
 
@@ -95,7 +99,8 @@ int main(void){
         //first -> 10 -> 20 -> 30 -> NULL
     }
 
+    //Free releases allocation address.
     freeList(first);
-    //Free releaes allocation address.
+    
 
 }
