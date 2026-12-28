@@ -92,6 +92,17 @@ int main(void){
     //New starting value that follows from the next node value
     first = newNode;
 
+    //New node to remove first node of a linkedlist
+    struct Node *oldFirst = malloc(sizeof *oldFirst);
+    if(oldFirst == NULL){
+
+        return 1;
+    }
+
+
+
+
+
     //For loop to print nodes and its values
     for(struct Node *current = first; current != NULL;     current = current->next){
         printf("%d\n", current->value);
