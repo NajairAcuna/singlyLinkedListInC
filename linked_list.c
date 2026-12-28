@@ -31,10 +31,9 @@ int main(void){
 
     //Each malloc request memory for node
 
-    struct Node *newNode = malloc(sizeof *newNode);
-        if(newNode == NULL){
-            return 1;
-        }
+
+    
+
 
     //Allocating one node with malloc and check if is null
     struct Node *first = malloc(sizeof *first);
@@ -57,11 +56,11 @@ int main(void){
         return 1;
     }
 
-    newNode->value = 5;
-    newNode->next = first;
-    first = newNode;
 
     //Linking first node to second node
+
+    
+
     first->value = 10;
     first->next = second;
 
@@ -71,6 +70,23 @@ int main(void){
     //Third node
     third->value = 30;
     third->next = NULL;
+
+
+    struct Node *newNode = malloc(sizeof *newNode);
+    if(newNode == NULL){
+        freeList(first);
+        return 1;
+    }
+    
+    //New node that nolds a value without
+    //interfering in the real first node
+    newNode->value = 5;
+
+    //Value hold it by new node to point into first value node
+    newNode->next = first;
+
+    //New starting value that follows from the next node value
+    first = newNode;
 
     //For loop to print nodes and its values
     for(struct Node *current = first; current != NULL;     current = current->next){
