@@ -31,6 +31,11 @@ int main(void){
 
     //Each malloc request memory for node
 
+    struct Node *newNode = malloc(sizeof *newNode);
+        if(newNode == NULL){
+            return 1;
+        }
+
     //Allocating one node with malloc and check if is null
     struct Node *first = malloc(sizeof *first);
     if(first == NULL){
@@ -52,6 +57,9 @@ int main(void){
         return 1;
     }
 
+    newNode->value = 5;
+    newNode->next = first;
+    first = newNode;
 
     //Linking first node to second node
     first->value = 10;
